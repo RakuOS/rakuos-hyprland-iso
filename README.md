@@ -1,8 +1,8 @@
-# RakuOS NIRI ISO
+# RakuOS Hyprland ISO
 
-This repository builds the NIRI live ISO for RakuOS Linux.
+This repository builds the Hyprland live ISO for RakuOS Linux.
 
-It is the ISO-side companion to the `rakuos-niri` image repository and is built in GitLab using [RakuForge](https://gitlab.com/rakuos/iso/rakuos-forge), the RakuOS-maintained fork of uBlue's Titanoboa.
+It is the ISO-side companion to the `rakuos-hyprland` image repository and is built in GitLab using [RakuForge](https://gitlab.com/rakuos/iso/rakuos-forge), the RakuOS-maintained fork of uBlue's Titanoboa.
 
 ## Purpose
 
@@ -10,15 +10,15 @@ This repo exists to keep ISO-specific logic separate from the desktop image repo
 
 It owns:
 
-- NIRI ISO pipeline configuration
+- Hyprland ISO pipeline configuration
 - live ISO customization hooks
 - post-rootfs and pre-initramfs scripts
 - edition-specific ISO naming and release behavior
 
 It does not own the desktop container image itself. That comes from:
 
-- `registry.gitlab.com/rakuos/images/rakuos-niri`
-- `registry.gitlab.com/rakuos/images/rakuos-niri/nvidia`
+- `registry.gitlab.com/rakuos/images/rakuos-hyprland`
+- `registry.gitlab.com/rakuos/images/rakuos-hyprland/nvidia`
 
 ## Branches
 
@@ -65,9 +65,9 @@ Upstream credit:
 
 ## Repo Layout
 
-- [config/configure-iso.sh](/var/home/tohur/Documents/Projects/rakuos-niri-iso/config/configure-iso.sh)
-- [config/pre_initramfs.sh](/var/home/tohur/Documents/Projects/rakuos-niri-iso/config/pre_initramfs.sh)
-- [.gitlab-ci.yml](/var/home/tohur/Documents/Projects/rakuos-niri-iso/.gitlab-ci.yml)
+- [config/configure-iso.sh](/var/home/tohur/Documents/Projects/rakuos-hyprland-iso/config/configure-iso.sh)
+- [config/pre_initramfs.sh](/var/home/tohur/Documents/Projects/rakuos-hyprland-iso/config/pre_initramfs.sh)
+- [.gitlab-ci.yml](/var/home/tohur/Documents/Projects/rakuos-hyprland-iso/.gitlab-ci.yml)
 
 ## Local Notes
 

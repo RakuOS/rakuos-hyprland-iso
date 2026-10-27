@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Build the RakuOS Niri ISO locally using the rakuos-forge binary.
+# Build the RakuOS Hyprland ISO locally using the rakuos-forge binary.
 #
 # Usage: ./build-local.sh [branch_slug]
-#   branch_slug defaults to "latest" (i.e. quay.io/rakuos/rakuos-niri:latest)
+#   branch_slug defaults to "latest" (i.e. quay.io/rakuos/rakuos-hyprland:latest)
 #
 # Requires `rakuos-forge` to be installed (dnf install rakuos-forge, after
 # adding https://repo.rakuos.org/rakuos.repo).
@@ -31,7 +31,7 @@ rm -f "${SELF_DIR}/output.iso"
 rm -rf "${SELF_DIR}/output"
 rm -rf "${SELF_DIR}/work"
 
-IMAGE_REPO="quay.io/rakuos/rakuos-niri"
+IMAGE_REPO="quay.io/rakuos/rakuos-hyprland"
 BRANCH_SLUG="${1:-latest}"
 IMAGE_REF="${IMAGE_REPO}:${BRANCH_SLUG}"
 COMPRESSION="${COMPRESSION:-squashfs}"
@@ -40,9 +40,9 @@ PLATFORM="${PLATFORM:-amd64}"
 # Matches .gitlab-ci.yml's LATEST_ISO_NAME: no branch segment for the
 # default/"latest" branch, otherwise the branch slug is inserted.
 if [ "${BRANCH_SLUG}" = "latest" ]; then
-  ISO_NAME="rakuos-niri-latest-${PLATFORM}.iso"
+  ISO_NAME="rakuos-hyprland-latest-${PLATFORM}.iso"
 else
-  ISO_NAME="rakuos-niri-${BRANCH_SLUG}-latest-${PLATFORM}.iso"
+  ISO_NAME="rakuos-hyprland-${BRANCH_SLUG}-latest-${PLATFORM}.iso"
 fi
 
 export RAKUFORGE_BUILDER_DISTRO="${BUILDER_DISTRO:-fedora}"
