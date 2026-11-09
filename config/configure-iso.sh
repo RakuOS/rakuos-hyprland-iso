@@ -46,10 +46,12 @@ if [[ -f /usr/share/rakuos/packages-live.list ]]; then
 fi
 
 # Variables
-imageref="$(podman images --format '{{ index .Names 0 }}\n' 'rakuos*' | head -1)"
+# rakuos-forge passes the image this live system is built from (there is
+# no container store to ask inside the live image build).
+imageref="${RAKUOS_IMAGE_REF:?rakuos-forge sets RAKUOS_IMAGE_REF}"
 imageref="${imageref##*://}"
-imageref="${imageref%%:*}"
-imagetag="$(podman images --format '{{ .Tag }}\n' "$imageref" | head -1)"
+imagetag="${imageref##*:}"
+imageref="${imageref%:*}"
 
 echo "RakuOS release $VERSION_ID ($VERSION_CODENAME)" >/etc/system-release
 
